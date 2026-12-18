@@ -1,0 +1,33 @@
+name: Deploy to hosting
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tao file cau hinh database tu secrets
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASS: ${{ secrets.DB_PASS }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+        run: |
+          test -n "$DB_HOST" || { echo "Thieu secret DB_HOST"; exit 1; }
+          php -r 'file_put_contents("config.local.php", "<?php return " . var_export(array("host"=>getenv("DB_HOST"),"user"=>getenv("DB_USER"),"pass"=>getenv("DB_PASS"),"name"=>getenv("DB_NAME")), true) . ";");'
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: /htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            Dockerfile
+            docker-compose.yml
+            .dockerignore
+            .env
