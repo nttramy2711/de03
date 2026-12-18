@@ -1,0 +1,30 @@
+services:
+  web:
+    build: .
+    image: ${DOCKER_USER:-dh52301182}/de03:1.0
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASS: "123456"
+      DB_NAME: de03
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      MYSQL_DATABASE: de03
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p123456"]
+      interval: 5s
+      retries: 30
+
+volumes:
+  dbdata:
+    name: de03_dbdata
