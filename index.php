@@ -21,7 +21,7 @@ function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>de03 - Quản lý user</title>
+    <title>de03 - xin chào</title>
     <style>
         body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; padding: 0 15px; }
         table { width: 100%; border-collapse: collapse; margin-top: 15px; }
@@ -42,5 +42,6 @@ function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
         <?php } ?>
     </table>
     <p>Nguyễn Thị Trà My - DH52301182 - D23_TH05</p>
+     <p>Đề số 4 - Thực hành phát triển phần mềm mã nguồn mở</p>
 </body>
 </html>
