@@ -1,6 +1,18 @@
 <?php
 require __DIR__ . '/db.php';
 
+// Chuc nang moi: them user
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $name = trim(isset($_POST['name']) ? $_POST['name'] : '');
+    if ($name !== '') {
+        $stmt = mysqli_prepare($conn, 'INSERT INTO `user` (name) VALUES (?)');
+        mysqli_stmt_bind_param($stmt, 's', $name);
+        mysqli_stmt_execute($stmt);
+    }
+    header('Location: index.php');
+    exit;
+}
+
 $users = mysqli_query($conn, 'SELECT id, name FROM `user` ORDER BY id');
 function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 ?>
@@ -19,6 +31,10 @@ function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 </head>
 <body>
     <h1>Danh sách user</h1>
+    <form method="post">
+        <input type="text" name="name" placeholder="Tên user" required>
+        <button type="submit">Thêm</button>
+    </form>
     <table>
         <tr><th>ID</th><th>Tên</th></tr>
         <?php while ($users && $u = mysqli_fetch_assoc($users)) { ?>
