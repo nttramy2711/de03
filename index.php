@@ -43,5 +43,6 @@ function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
     </table>
     <p>Nguyễn Thị Trà My - DH52301182 - D23_TH05</p>
      <p>Đề số 4 - Thực hành phát triển phần mềm mã nguồn mở</p>
+      <p>Đề số 4 - Ca học: Ca 2</p>
 </body>
 </html>
